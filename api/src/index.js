@@ -4,8 +4,9 @@ const schools = require('./data/schools.json');
 const store = require('./shared/store');
 const { requirePerson, errorResponse, familyRoster } = require('./shared/auth');
 
-// Every endpoint requires a rostered family member; SWA's route rules are the
-// first gate (role "family"), this is the second — never trust the front end.
+// Every endpoint requires a rostered family member. SWA's route rules only
+// require "authenticated" (any Microsoft account) — the roster below is the
+// real access boundary, so never trust the front end.
 
 app.http('me', {
   route: 'me',
