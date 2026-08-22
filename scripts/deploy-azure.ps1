@@ -26,6 +26,9 @@ if (-not $pat) { throw "GITHUB_PAT not found in $envFile" }
 $familyFile = Join-Path $PSScriptRoot 'family.local.json'
 if (-not (Test-Path $familyFile)) { throw "Missing $familyFile (see family.sample.json for the shape)" }
 $familyJson = (Get-Content $familyFile -Raw | ConvertFrom-Json | ConvertTo-Json -Compress)
+# az.cmd goes through cmd.exe, which strips unescaped embedded double quotes from an
+# argument -- backslash-escape them so the JSON survives the PowerShell -> cmd.exe -> az hop.
+$familyJson = $familyJson -replace '"', '\"'
 
 # --- login ------------------------------------------------------------------
 # Native-command stderr (even redirected to $null) becomes a terminating error
