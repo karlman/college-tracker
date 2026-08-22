@@ -83,7 +83,7 @@ export default function Campuses({ schools, impressions, visits, people, onOpen 
             <div className="facts">
               <span><b>{pct(school.acceptanceRate)}</b> accept</span>
               <span><b>{moneyK(school.totalCostResident)}</b>/yr</span>
-              {school.satAvg && <span><b>{school.satAvg}</b> SAT</span>}
+              {school.satAvg && <span><b>{school.satAvg}</b> SAT (pre-'21)</span>}
             </div>
             <div className="person-chips">
               {byPerson.map(({ person, impression }) =>

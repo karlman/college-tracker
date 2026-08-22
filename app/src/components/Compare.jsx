@@ -96,7 +96,7 @@ export default function Compare({ schools, impressions, visits }) {
           ))}
         </div>
 
-        <div className="compare-label">Average SAT</div>
+        <div className="compare-label">Average SAT (pre-2021)</div>
         <div className="compare-vals">
           {cols.map((s) => (
             <span key={s.id} className="compare-val">{s.satAvg ?? '—'}</span>
@@ -116,6 +116,7 @@ export default function Compare({ schools, impressions, visits }) {
         </div>
       </div>
 
+      <div className="center-note">UC stopped using SAT/ACT in 2021 — scores shown only as a rough selectivity proxy.</div>
       <div className="center-note">Aid offers land in March — a net-cost row appears then.</div>
     </div>
   );

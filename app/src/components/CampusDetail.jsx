@@ -40,7 +40,7 @@ export default function CampusDetail({ school, impressions, visits, questions, p
         <div className="stat-grid">
           <div className="stat"><b>{pct(school.acceptanceRate)}</b><span>accept</span></div>
           <div className="stat"><b>{moneyK(school.totalCostResident)}</b><span>per year</span></div>
-          <div className="stat"><b>{school.satAvg ?? '—'}</b><span>avg SAT</span></div>
+          <div className="stat"><b>{school.satAvg ?? '—'}</b><span>SAT (pre-'21)</span></div>
           <div className="stat"><b>{school.summerAvgHighF ? `${Math.round(school.summerAvgHighF)}°` : '—'}</b><span>summer</span></div>
         </div>
       </div>
