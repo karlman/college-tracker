@@ -1,0 +1,6 @@
+[
+  { "email": "[KYLIE-TENANT-EMAIL]", "personId": "kylie", "name": "Kylie", "short": "K", "color": "#24405e" },
+  { "email": "[MOM-OUTLOOK-EMAIL]", "personId": "mom", "name": "Mom", "short": "M", "color": "#4a7c59" },
+  { "email": "[KARL-EMAIL]", "personId": "dad", "name": "Dad", "short": "D", "color": "#d9a13f" },
+  { "email": "dev@local", "personId": "dad", "name": "Dad", "short": "D", "color": "#d9a13f" }
+]

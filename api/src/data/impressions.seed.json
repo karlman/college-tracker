@@ -1,0 +1,50 @@
+[
+  {
+    "schoolId": "berkeley",
+    "personId": "kylie",
+    "rating": 3.5,
+    "notes": "Prissy, pretengious, pretty (nature)",
+    "pros": [
+      "It's a good. Good connections. Good opportuntities"
+    ],
+    "cons": [
+      "Weird guy goes there."
+    ]
+  },
+  {
+    "schoolId": "davis",
+    "personId": "kylie",
+    "rating": 5.0,
+    "notes": "Safe, pretty",
+    "pros": [
+      "Friends go there",
+      "good rep",
+      "safe"
+    ],
+    "cons": []
+  },
+  {
+    "schoolId": "san-diego",
+    "personId": "kylie",
+    "rating": 3.0,
+    "notes": "",
+    "pros": [
+      "Area is nice",
+      "know one person there"
+    ],
+    "cons": []
+  },
+  {
+    "schoolId": "santa-cruz",
+    "personId": "kylie",
+    "rating": 4.0,
+    "notes": "Pretty, enclosed, hard to get to city",
+    "pros": [
+      "Very pretty",
+      "good astronomy program"
+    ],
+    "cons": [
+      "Can feel trapped on campus"
+    ]
+  }
+]
