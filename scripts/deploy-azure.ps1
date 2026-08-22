@@ -1,0 +1,76 @@
+# One-time Azure provisioning for College Tracker. Run from build-2023 (natively, not via a bridge):
+#   cd C:\git\college-tracker
+#   powershell -ExecutionPolicy Bypass -File scripts\deploy-azure.ps1
+#
+# Needs: az CLI (winget install Microsoft.AzureCLI), git, C:\git\.env with GITHUB_PAT=...,
+# and scripts\family.local.json (gitignored) holding the real FAMILY_JSON roster.
+# Idempotent: every az create is safe to re-run.
+#
+# Creates: resource group + Static Web App (Free, GitHub-linked) + Cosmos DB (NoSQL, free tier),
+# then sets COSMOS_CONNECTION_STRING + FAMILY_JSON on the SWA. Does NOT send invitations —
+# do those in the portal when the family is ready (SWA -> Role management).
+
+$ErrorActionPreference = 'Stop'
+$Rg       = 'rg-college-tracker'
+$Loc      = 'westus2'          # SWA regions: westus2, centralus, eastus2, westeurope, eastasia
+$Swa      = 'college-tracker'
+$Cosmos   = 'college-tracker-db'   # must be globally unique; change if taken
+$Repo     = 'https://github.com/karlman/college-tracker'
+$RepoDir  = Split-Path $PSScriptRoot -Parent
+
+# --- inputs -----------------------------------------------------------------
+$envFile = 'C:\git\.env'
+$pat = (Get-Content $envFile | Where-Object { $_ -match '^GITHUB_PAT=' }) -replace '^GITHUB_PAT=', ''
+if (-not $pat) { throw "GITHUB_PAT not found in $envFile" }
+
+$familyFile = Join-Path $PSScriptRoot 'family.local.json'
+if (-not (Test-Path $familyFile)) { throw "Missing $familyFile (see family.sample.json for the shape)" }
+$familyJson = (Get-Content $familyFile -Raw | ConvertFrom-Json | ConvertTo-Json -Compress)
+
+# --- login ------------------------------------------------------------------
+if (-not (az account show 2>$null)) { az login --use-device-code | Out-Null }
+Write-Host "Subscription: $(az account show --query name -o tsv)"
+az extension add --name cosmosdb-preview --upgrade --yes 2>$null | Out-Null
+
+# --- resource group ---------------------------------------------------------
+az group create --name $Rg --location $Loc --output none
+
+# --- static web app (Free) linked to GitHub ---------------------------------
+# Azure commits its own workflow file + repo secret. Our pinned workflow would
+# double-deploy, so we delete it afterwards.
+if (-not (az staticwebapp show --name $Swa --resource-group $Rg 2>$null)) {
+  az staticwebapp create --name $Swa --resource-group $Rg --location $Loc --sku Free `
+    --source $Repo --branch main --token $pat `
+    --app-location app --api-location api --output-location dist --output none
+}
+$host_ = az staticwebapp show --name $Swa --resource-group $Rg --query defaultHostname -o tsv
+Write-Host "SWA: https://$host_"
+
+# --- cosmos db (NoSQL, free tier) -------------------------------------------
+if (-not (az cosmosdb show --name $Cosmos --resource-group $Rg 2>$null)) {
+  az cosmosdb create --name $Cosmos --resource-group $Rg --locations regionName=$Loc `
+    --enable-free-tier true --kind GlobalDocumentDB --default-consistency-level Session `
+    --capabilities EnableServerless --output none
+}
+$conn = az cosmosdb keys list --name $Cosmos --resource-group $Rg --type connection-strings `
+  --query "connectionStrings[0].connectionString" -o tsv
+
+# --- app settings -----------------------------------------------------------
+$settingsFile = Join-Path $env:TEMP 'ct-settings.json'
+@{ COSMOS_CONNECTION_STRING = $conn; FAMILY_JSON = $familyJson } | ConvertTo-Json -Compress | Set-Content $settingsFile -Encoding ascii
+az staticwebapp appsettings set --name $Swa --resource-group $Rg --setting-names "@$settingsFile" --output none
+Remove-Item $settingsFile
+
+# --- retire our pinned workflow (Azure's replaces it) -----------------------
+Push-Location $RepoDir
+git pull --rebase -q
+if (Test-Path .github\workflows\azure-static-web-apps.yml) {
+  git rm -q .github\workflows\azure-static-web-apps.yml
+  git commit -q -m "ci: use Azure-generated SWA workflow"
+  git push -q
+}
+Pop-Location
+
+Write-Host ""
+Write-Host "Done. App: https://$host_"
+Write-Host "Next: wait for the GitHub Action to finish, then Portal -> $Swa -> Role management -> invite (role: family, provider: Microsoft Entra ID) when ready."

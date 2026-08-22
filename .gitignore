@@ -4,3 +4,4 @@ dist/
 local.settings.json
 .local-data/
 .DS_Store
+scripts/family.local.json
