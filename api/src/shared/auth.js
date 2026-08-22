@@ -52,6 +52,19 @@ function requirePerson(request) {
   if (!person) {
     const err = new Error('Signed in, but not on the family roster');
     err.status = 403;
+    // Diagnostic detail: shows the caller only their OWN identity as the API
+    // saw it (never other roster emails), plus enough roster metadata to tell
+    // a matching problem from a config problem.
+    let roster;
+    try { roster = familyRoster(); } catch { roster = null; }
+    err.detail = {
+      seenAs: principal?.userDetails ?? null,
+      identityProvider: principal?.identityProvider ?? null,
+      hasPrincipalHeader: Boolean(request.headers.get('x-ms-client-principal')),
+      rosterSource: process.env.FAMILY_JSON ? 'FAMILY_JSON' : 'sample-file',
+      rosterIsArray: Array.isArray(roster),
+      rosterSize: Array.isArray(roster) ? roster.length : null,
+    };
     throw err;
   }
   return { principal, person };
@@ -59,7 +72,9 @@ function requirePerson(request) {
 
 function errorResponse(err) {
   const status = err.status || 500;
-  return { status, jsonBody: { error: err.message || 'Server error' } };
+  const body = { error: err.message || 'Server error' };
+  if (err.detail) body.detail = err.detail;
+  return { status, jsonBody: body };
 }
 
 module.exports = { getPrincipal, resolvePerson, requirePerson, errorResponse, familyRoster };

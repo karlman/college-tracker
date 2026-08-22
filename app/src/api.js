@@ -8,9 +8,15 @@ async function req(path, options = {}) {
   });
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
-    try { message = (await res.json()).error || message; } catch { /* keep default */ }
+    let detail = null;
+    try {
+      const body = await res.json();
+      message = body.error || message;
+      detail = body.detail || null;
+    } catch { /* keep default */ }
     const err = new Error(message);
     err.status = res.status;
+    err.detail = detail;
     throw err;
   }
   return res.json();

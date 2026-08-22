@@ -76,6 +76,14 @@ export default function App() {
             <>
               <b>You&rsquo;re signed in, but not on the family roster yet.</b>
               <br />Ask Karl to add your login email, then reload.
+              {error.detail && (
+                <div className="error-detail">
+                  <br />Details for Karl:
+                  <br />Signed in as: <code>{String(error.detail.seenAs ?? 'unknown')}</code> via <code>{String(error.detail.identityProvider ?? 'unknown')}</code>
+                  <br />Auth header present: <code>{String(error.detail.hasPrincipalHeader)}</code>
+                  <br />Roster: <code>{String(error.detail.rosterSource)}</code>, valid array: <code>{String(error.detail.rosterIsArray)}</code>, entries: <code>{String(error.detail.rosterSize ?? '?')}</code>
+                </div>
+              )}
             </>
           ) : (
             <>
