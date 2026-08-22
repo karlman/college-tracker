@@ -77,10 +77,10 @@ $conn = az cosmosdb keys list --name $Cosmos --resource-group $Rg --type connect
   --query "connectionStrings[0].connectionString" -o tsv
 
 # --- app settings -----------------------------------------------------------
-$settingsFile = Join-Path $env:TEMP 'ct-settings.json'
-@{ COSMOS_CONNECTION_STRING = $conn; FAMILY_JSON = $familyJson } | ConvertTo-Json -Compress | Set-Content $settingsFile -Encoding ascii
-az staticwebapp appsettings set --name $Swa --resource-group $Rg --setting-names "@$settingsFile" --output none
-Remove-Item $settingsFile
+# --setting-names takes space-separated key=value args directly -- it does not
+# accept a JSON file via @file (that syntax is for ARM --parameters, not this).
+az staticwebapp appsettings set --name $Swa --resource-group $Rg `
+  --setting-names "COSMOS_CONNECTION_STRING=$conn" "FAMILY_JSON=$familyJson" --output none
 
 # --- retire our pinned workflow (Azure's replaces it) -----------------------
 Push-Location $RepoDir
