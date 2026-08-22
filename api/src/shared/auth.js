@@ -7,7 +7,13 @@ const path = require('path');
 // falls back to the sample file for local dev.
 function familyRoster() {
   if (process.env.FAMILY_JSON) {
-    try { return JSON.parse(process.env.FAMILY_JSON); }
+    try {
+      const parsed = JSON.parse(process.env.FAMILY_JSON);
+      // Tolerate PowerShell 5.1's {"value":[...],"Count":N} array wrapping.
+      if (Array.isArray(parsed)) return parsed;
+      if (parsed && Array.isArray(parsed.value)) return parsed.value;
+      console.error('FAMILY_JSON is not an array — falling back to sample roster');
+    }
     catch { console.error('FAMILY_JSON is not valid JSON — falling back to sample roster'); }
   }
   const p = path.join(__dirname, '..', 'data', 'family.sample.json');

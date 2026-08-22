@@ -25,7 +25,12 @@ if (-not $pat) { throw "GITHUB_PAT not found in $envFile" }
 
 $familyFile = Join-Path $PSScriptRoot 'family.local.json'
 if (-not (Test-Path $familyFile)) { throw "Missing $familyFile (see family.sample.json for the shape)" }
-$familyJson = (Get-Content $familyFile -Raw | ConvertFrom-Json | ConvertTo-Json -Compress)
+# PS 5.1 gotcha: ConvertFrom-Json emits a top-level array as ONE pipeline object,
+# so chaining straight into ConvertTo-Json (or using -InputObject) serializes it as
+# {"value":[...],"Count":N} — which the API can't .find() over. Assigning first and
+# then piping from the variable enumerates the elements, giving a real JSON array.
+$familyArr = Get-Content $familyFile -Raw | ConvertFrom-Json
+$familyJson = $familyArr | ConvertTo-Json -Compress
 # az.cmd goes through cmd.exe, which strips unescaped embedded double quotes from an
 # argument -- backslash-escape them so the JSON survives the PowerShell -> cmd.exe -> az hop.
 $familyJson = $familyJson -replace '"', '\"'
