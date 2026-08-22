@@ -66,9 +66,12 @@ $ErrorActionPreference = 'Continue'
 $cosmosExists = az cosmosdb show --name $Cosmos --resource-group $Rg 2>$null
 $ErrorActionPreference = 'Stop'
 if (-not $cosmosExists) {
+  # Free-tier discount (1000 RU/s + 25GB free) only applies to provisioned-throughput
+  # accounts, not serverless ones (the two are mutually exclusive) -- omit
+  # --capabilities EnableServerless so the account stays provisioned and free-tier-eligible.
   az cosmosdb create --name $Cosmos --resource-group $Rg --locations regionName=$Loc `
     --enable-free-tier true --kind GlobalDocumentDB --default-consistency-level Session `
-    --capabilities EnableServerless --output none
+    --output none
 }
 $conn = az cosmosdb keys list --name $Cosmos --resource-group $Rg --type connection-strings `
   --query "connectionStrings[0].connectionString" -o tsv
