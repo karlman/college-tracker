@@ -28,9 +28,18 @@ if (-not (Test-Path $familyFile)) { throw "Missing $familyFile (see family.sampl
 $familyJson = (Get-Content $familyFile -Raw | ConvertFrom-Json | ConvertTo-Json -Compress)
 
 # --- login ------------------------------------------------------------------
-if (-not (az account show 2>$null)) { az login --use-device-code | Out-Null }
+# Native-command stderr (even redirected to $null) becomes a terminating error
+# under $ErrorActionPreference = 'Stop' in PowerShell 5.1, so relax it around
+# calls that legitimately write to stderr on the expected/success path
+# ("not logged in yet", "extension already installed").
+$ErrorActionPreference = 'Continue'
+$loggedIn = az account show 2>$null
+$ErrorActionPreference = 'Stop'
+if (-not $loggedIn) { az login --use-device-code | Out-Null }
 Write-Host "Subscription: $(az account show --query name -o tsv)"
+$ErrorActionPreference = 'Continue'
 az extension add --name cosmosdb-preview --upgrade --yes 2>$null | Out-Null
+$ErrorActionPreference = 'Stop'
 
 # --- resource group ---------------------------------------------------------
 az group create --name $Rg --location $Loc --output none
@@ -38,7 +47,13 @@ az group create --name $Rg --location $Loc --output none
 # --- static web app (Free) linked to GitHub ---------------------------------
 # Azure commits its own workflow file + repo secret. Our pinned workflow would
 # double-deploy, so we delete it afterwards.
-if (-not (az staticwebapp show --name $Swa --resource-group $Rg 2>$null)) {
+# `az ... show` intentionally errors when the resource doesn't exist yet; under
+# $ErrorActionPreference = 'Stop' that turns the expected "not found" into a
+# terminating error even with 2>$null, so relax it just for these existence checks.
+$ErrorActionPreference = 'Continue'
+$swaExists = az staticwebapp show --name $Swa --resource-group $Rg 2>$null
+$ErrorActionPreference = 'Stop'
+if (-not $swaExists) {
   az staticwebapp create --name $Swa --resource-group $Rg --location $Loc --sku Free `
     --source $Repo --branch main --token $pat `
     --app-location app --api-location api --output-location dist --output none
@@ -47,7 +62,10 @@ $host_ = az staticwebapp show --name $Swa --resource-group $Rg --query defaultHo
 Write-Host "SWA: https://$host_"
 
 # --- cosmos db (NoSQL, free tier) -------------------------------------------
-if (-not (az cosmosdb show --name $Cosmos --resource-group $Rg 2>$null)) {
+$ErrorActionPreference = 'Continue'
+$cosmosExists = az cosmosdb show --name $Cosmos --resource-group $Rg 2>$null
+$ErrorActionPreference = 'Stop'
+if (-not $cosmosExists) {
   az cosmosdb create --name $Cosmos --resource-group $Rg --locations regionName=$Loc `
     --enable-free-tier true --kind GlobalDocumentDB --default-consistency-level Session `
     --capabilities EnableServerless --output none
