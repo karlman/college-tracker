@@ -7,12 +7,13 @@ const GoldStar = ({ size = 15 }) => (
 );
 
 export default function Compare({ schools, impressions, visits }) {
-  // Default to the family's top three; tapping a column header cycles it
-  // through the remaining schools.
+  // Default to the family's top three (four when the screen has room);
+  // tapping a column header cycles it through the remaining schools.
+  const slots = window.matchMedia('(min-width: 700px)').matches ? 4 : 3;
   const ranked = [...schools].sort(
     (a, b) => (familyAverage(impressions, b.id) ?? -1) - (familyAverage(impressions, a.id) ?? -1)
   );
-  const [picks, setPicks] = useState(ranked.slice(0, 3).map((s) => s.id));
+  const [picks, setPicks] = useState(ranked.slice(0, slots).map((s) => s.id));
 
   const cycle = (slot) => {
     setPicks((prev) => {
@@ -51,7 +52,7 @@ export default function Compare({ schools, impressions, visits }) {
         <div className="page-sub">Tap a column header to swap campuses</div>
       </header>
 
-      <div className="compare-card">
+      <div className="compare-card" style={{ '--cols': cols.length }}>
         <div className="compare-heads">
           {cols.map((s, i) => (
             <button key={s.id} className={`compare-head${avgs[i] != null && avgs[i] === bestAvg ? ' lead' : ''}`} onClick={() => cycle(i)}>

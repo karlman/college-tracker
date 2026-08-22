@@ -120,18 +120,47 @@ a { color: var(--navy); }
 .select { min-height: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 10px; }
 
 .compare-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin: 8px 16px; }
-.compare-heads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.compare-heads { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
 .compare-head { padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .compare-head.lead { background: var(--gold-bg); }
 .compare-head + .compare-head { border-left: 1px solid var(--line); }
 .compare-label { padding: 12px 14px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); border-top: 1px solid #f0ede4; }
 .compare-label:first-of-type { border-top: none; }
-.compare-vals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 8px 12px; align-items: center; }
+.compare-vals { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); padding: 0 8px 12px; align-items: center; }
 .compare-val { text-align: center; font-size: 15px; font-weight: 700; }
 
 .checkbox { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--dash); flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: var(--surface); }
 .checkbox.on { background: var(--green); border-color: var(--green); color: white; }
 
 .center-note { font-size: 12.5px; color: var(--faint); text-align: center; padding: 8px 24px; }
+
+/* ---- larger screens ---------------------------------------------------- */
+/* Tablet (iPad portrait and up): widen the shell, card list becomes a grid,
+   the bottom sheet becomes a centered dialog. */
+@media (min-width: 700px) {
+  .shell { max-width: 1000px; }
+  .tabbar { max-width: 1000px; }
+  .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .compare-card { max-width: 720px; margin-left: auto; margin-right: auto; width: calc(100% - 32px); }
+  .banner { max-width: 720px; margin-left: auto; margin-right: auto; width: calc(100% - 32px); }
+  .sheet-backdrop { align-items: center; padding: 24px; }
+  .sheet { border-radius: 24px; max-width: 520px; padding-bottom: 24px; max-height: 85vh; }
+  .sheet-handle { display: none; }
+}
+
+/* Desktop / iPad landscape: tab bar becomes a left rail. */
+@media (min-width: 1024px) {
+  #root { padding-left: 96px; }
+  .shell { max-width: 1100px; }
+  .screen { padding-bottom: 24px; }
+  .tabbar {
+    top: 0; bottom: 0; left: 0; right: auto; width: 96px; max-width: none; margin: 0;
+    grid-template-columns: 1fr; align-content: start; gap: 6px;
+    padding: 24px 0; border-top: none; border-right: 1px solid var(--line);
+  }
+  .tab { min-height: 64px; gap: 5px; font-size: 12px; }
+  .list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare-card { max-width: 900px; }
+}
 .error-box { margin: 24px 20px; background: var(--red-bg); border: 1px solid var(--red); border-radius: 14px; padding: 16px; color: #7a3628; font-size: 14px; line-height: 1.5; }
 .loading { display: flex; align-items: center; justify-content: center; min-height: 60dvh; color: var(--faint); font-size: 14px; }
