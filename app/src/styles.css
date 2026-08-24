@@ -134,6 +134,10 @@ a { color: var(--navy); }
 
 .center-note { font-size: 12.5px; color: var(--faint); text-align: center; padding: 8px 24px; }
 
+.cost-row { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; color: var(--muted); padding: 5px 0; border-bottom: 1px solid #f0ede4; }
+.cost-row b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.cost-row.total { border-bottom: none; border-top: 1.5px solid var(--line); margin-top: 2px; padding-top: 8px; color: var(--ink); font-weight: 700; }
+
 /* ---- larger screens ---------------------------------------------------- */
 /* Tablet (iPad portrait and up): widen the shell, card list becomes a grid,
    the bottom sheet becomes a centered dialog. */

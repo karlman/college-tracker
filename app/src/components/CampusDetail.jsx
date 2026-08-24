@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Avatar from './Avatar.jsx';
 import { StarRow } from './Stars.jsx';
 import { BackIcon, CheckIcon } from './Icons.jsx';
-import { moneyK, pct, familyAverage } from '../api.js';
+import { money, moneyK, pct, familyAverage } from '../api.js';
 import VisitEditor from './VisitEditor.jsx';
 
 export default function CampusDetail({ school, impressions, visits, questions, people, me, onBack, onRate, onSaveVisit, onAddQuestion, onToggleQuestion }) {
@@ -146,6 +146,41 @@ export default function CampusDetail({ school, impressions, visits, questions, p
             )}
           </div>
         </div>
+
+        {/* Cost breakdown */}
+        {school.costBreakdown && (
+          <div className="card">
+            <div className="section-title" style={{ marginBottom: 4 }}>What a year costs</div>
+            <div className="card-sub" style={{ marginBottom: 10 }}>
+              CA resident, living on campus · official {school.costBreakdown.cycle} budget
+            </div>
+            {[
+              ['Tuition & fees', school.costBreakdown.tuitionFees],
+              ['Housing & food', school.costBreakdown.housingFood],
+              ['Books & supplies', school.costBreakdown.booksSupplies],
+              ['Personal', school.costBreakdown.personal],
+              ['Transportation', school.costBreakdown.transportation],
+              ['Health insurance (UC SHIP)*', school.costBreakdown.healthInsurance],
+            ].filter(([, v]) => v != null).map(([label, v]) => (
+              <div key={label} className="cost-row">
+                <span>{label}</span>
+                <b>{money(v)}</b>
+              </div>
+            ))}
+            <div className="cost-row total">
+              <span>Total</span>
+              <b>{money(school.totalCostResident)}</b>
+            </div>
+            {school.costBreakdown.healthInsurance != null && (
+              <div className="take-notes" style={{ marginTop: 8 }}>
+                *SHIP is waivable if she stays on the family health plan — subtract it for our real number.
+              </div>
+            )}
+            {school.costBreakdown.note && (
+              <div className="take-notes" style={{ marginTop: 6 }}>{school.costBreakdown.note}</div>
+            )}
+          </div>
+        )}
 
         {/* Reference */}
         {school.programs?.length > 0 && (

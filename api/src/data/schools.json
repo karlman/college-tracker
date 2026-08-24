@@ -32,7 +32,16 @@
     "summerAvgHighF": 75,
     "winterAvgLowF": 43,
     "tourInfo": "Video tour of housing only available : https://housing.berkeley.edu/resources/tours/\n\nAdmisstions presentation reservations can be made for Friday Oct 9th: https://apply.berkeley.edu/portal/presentation?id=684db098-c231-4a4b-9195-b61a29f3ca3d\n\nSelf guided tours for campus available any time the campus is open. No guided tours are offered",
-    "costCycle": "2026-27"
+    "costCycle": "2026-27",
+    "costBreakdown": {
+      "tuitionFees": 18214,
+      "housingFood": 26028,
+      "booksSupplies": 1342,
+      "personal": 3270,
+      "transportation": 754,
+      "healthInsurance": 5066,
+      "cycle": "2026-27"
+    }
   },
   {
     "id": "davis",
@@ -44,7 +53,7 @@
     "residentTuitionFees": 17296,
     "onCampusHousingMeals": 26042,
     "offCampusHousingEst": 21999,
-    "totalCostResident": 46000,
+    "totalCostResident": 46764,
     "enrollment": 40617,
     "acceptanceRate": 0.446,
     "programs": [
@@ -66,7 +75,16 @@
     "summerAvgHighF": 96,
     "winterAvgLowF": 38,
     "tourInfo": "Schedule in person tours available week of Oct 5 including Sat: https://visit.ucdavis.edu/tourreg/TourList.cfm?TourDate=20261010",
-    "costCycle": "2025-26 (est. — Davis site blocks verification, confirm manually)"
+    "costCycle": "2025-26",
+    "costBreakdown": {
+      "tuitionFees": 17501,
+      "housingFood": 20771,
+      "booksSupplies": 1463,
+      "personal": 2177,
+      "transportation": 1030,
+      "healthInsurance": 3822,
+      "cycle": "2025-26"
+    }
   },
   {
     "id": "irvine",
@@ -96,7 +114,17 @@
     "summerAvgHighF": null,
     "winterAvgLowF": null,
     "tourInfo": null,
-    "costCycle": "2026-27"
+    "costCycle": "2026-27",
+    "costBreakdown": {
+      "tuitionFees": 20289,
+      "housingFood": 19376,
+      "booksSupplies": 1512,
+      "personal": 2801,
+      "transportation": 1228,
+      "healthInsurance": null,
+      "cycle": "2026-27",
+      "note": "UCI bundles UC SHIP health insurance inside tuition & fees rather than itemizing it."
+    }
   },
   {
     "id": "ucla",
@@ -108,7 +136,7 @@
     "residentTuitionFees": 15776,
     "onCampusHousingMeals": 25146,
     "offCampusHousingEst": 26183,
-    "totalCostResident": 47132,
+    "totalCostResident": 44846,
     "enrollment": 47435,
     "acceptanceRate": 0.094,
     "programs": [
@@ -128,7 +156,16 @@
     "summerAvgHighF": null,
     "winterAvgLowF": null,
     "tourInfo": null,
-    "costCycle": "2025-26"
+    "costCycle": "2025-26",
+    "costBreakdown": {
+      "tuitionFees": 15776,
+      "housingFood": 19867,
+      "booksSupplies": 1588,
+      "personal": 2761,
+      "transportation": 969,
+      "healthInsurance": 3885,
+      "cycle": "2025-26"
+    }
   },
   {
     "id": "merced",
@@ -157,7 +194,17 @@
     "summerAvgHighF": null,
     "winterAvgLowF": null,
     "tourInfo": null,
-    "costCycle": "2025-26"
+    "costCycle": "2025-26",
+    "costBreakdown": {
+      "tuitionFees": 16054,
+      "housingFood": 20100,
+      "booksSupplies": 1100,
+      "personal": 2460,
+      "transportation": 1084,
+      "healthInsurance": 2790,
+      "cycle": "2025-26",
+      "note": "Housing line estimated — Merced's own published budgets disagree by ~$2.5K."
+    }
   },
   {
     "id": "riverside",
@@ -187,7 +234,16 @@
     "summerAvgHighF": null,
     "winterAvgLowF": null,
     "tourInfo": null,
-    "costCycle": "2026-27"
+    "costCycle": "2026-27",
+    "costBreakdown": {
+      "tuitionFees": 16790,
+      "housingFood": 21075,
+      "booksSupplies": 1700,
+      "personal": 2875,
+      "transportation": 1275,
+      "healthInsurance": 2824,
+      "cycle": "2026-27"
+    }
   },
   {
     "id": "san-diego",
@@ -221,7 +277,16 @@
     "summerAvgHighF": 77,
     "winterAvgLowF": 50,
     "tourInfo": "Self-guided tour any day https://issuu.com/ucsandiego/docs/self_guided_tour_map?fr=sNjQ0MjUyNTUzNjY\n\nScheduled in person tour available Friday, October 30, 2026 at 9:30 AM until 11:00 AM",
-    "costCycle": "2025-26"
+    "costCycle": "2025-26",
+    "costBreakdown": {
+      "tuitionFees": 16863,
+      "housingFood": 19629,
+      "booksSupplies": 1365,
+      "personal": 2364,
+      "transportation": 1047,
+      "healthInsurance": 2961,
+      "cycle": "2025-26"
+    }
   },
   {
     "id": "santa-barbara",
@@ -254,7 +319,16 @@
     "summerAvgHighF": 78,
     "winterAvgLowF": 46,
     "tourInfo": "Scheduled in person tour available week of Oct 5 10am-12pm: https://connect.admissions.ucsb.edu/register/?id=d4ffe508-d1c8-4537-b30e-c8f47191623a",
-    "costCycle": "2026-27"
+    "costCycle": "2026-27",
+    "costBreakdown": {
+      "tuitionFees": 17673,
+      "housingFood": 23985,
+      "booksSupplies": 1515,
+      "personal": 2976,
+      "transportation": 789,
+      "healthInsurance": 4008,
+      "cycle": "2026-27"
+    }
   },
   {
     "id": "santa-cruz",
@@ -284,6 +358,15 @@
     "summerAvgHighF": 77,
     "winterAvgLowF": 40,
     "tourInfo": "Scheduled in person tour available week of Oct 5 10am-12pm: https://slugcrm.ucsc.edu/portal/campustours",
-    "costCycle": "2026-27"
+    "costCycle": "2026-27",
+    "costBreakdown": {
+      "tuitionFees": 17439,
+      "housingFood": 21957,
+      "booksSupplies": 1212,
+      "personal": 2727,
+      "transportation": 993,
+      "healthInsurance": 4209,
+      "cycle": "2026-27"
+    }
   }
 ]
